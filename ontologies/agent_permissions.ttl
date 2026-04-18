@@ -1,0 +1,57 @@
+@prefix ap: <http://enterprise.org/agent-permissions#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ap:AgentPermissionsOntology a owl:Ontology .
+
+ap:AgentAuthority a owl:Class .
+ap:ReadOnlyAuthority a owl:Class ; rdfs:subClassOf ap:AgentAuthority .
+ap:OperationalWriteAuthority a owl:Class ; rdfs:subClassOf ap:AgentAuthority .
+ap:FinanceApprovalAuthority a owl:Class ; rdfs:subClassOf ap:AgentAuthority .
+ap:LegalApprovalAuthority a owl:Class ; rdfs:subClassOf ap:AgentAuthority .
+
+ap:maxWriteValue a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+ap:canDelegate a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ap:authorityLevel a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+ap:ActionClass a owl:Class .
+ap:A2ATaskDelegation a owl:Class ; rdfs:subClassOf ap:ActionClass .
+ap:ReleaseComplianceHold a owl:Class ; rdfs:subClassOf ap:ActionClass ; ap:requiredAuthority ap:LegalApprovalAuthority .
+ap:ReleaseBudgetHold a owl:Class ; rdfs:subClassOf ap:ActionClass ; ap:requiredAuthority ap:FinanceApprovalAuthority .
+ap:CreatePurchaseOrder a owl:Class ; rdfs:subClassOf ap:ActionClass ; ap:requiredAuthority ap:OperationalWriteAuthority .
+ap:ApproveHighValuePayment a owl:Class ; rdfs:subClassOf ap:ActionClass ; ap:requiredAuthority ap:FinanceApprovalAuthority .
+ap:ReadPaymentStatus a owl:Class ; rdfs:subClassOf ap:ActionClass ; ap:requiredAuthority ap:ReadOnlyAuthority .
+
+ap:requiredAuthority a owl:ObjectProperty .
+ap:sourceAgent a owl:ObjectProperty .
+ap:targetAgent a owl:ObjectProperty .
+ap:actionClass a owl:ObjectProperty .
+ap:totalValue a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+ap:delegationTimestamp a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+ap:analytics_agent a owl:NamedIndividual, ap:ReadOnlyAuthority ;
+  ap:maxWriteValue "0"^^xsd:decimal ;
+  ap:canDelegate "false"^^xsd:boolean ;
+  ap:authorityLevel "1"^^xsd:integer .
+
+ap:procurement_agent a owl:NamedIndividual, ap:OperationalWriteAuthority ;
+  ap:maxWriteValue "50000"^^xsd:decimal ;
+  ap:canDelegate "true"^^xsd:boolean ;
+  ap:authorityLevel "2"^^xsd:integer .
+
+ap:payment_agent a owl:NamedIndividual, ap:OperationalWriteAuthority ;
+  ap:maxWriteValue "100000"^^xsd:decimal ;
+  ap:canDelegate "true"^^xsd:boolean ;
+  ap:authorityLevel "2"^^xsd:integer .
+
+ap:legal_approval_agent a owl:NamedIndividual, ap:LegalApprovalAuthority ;
+  ap:maxWriteValue "999999999"^^xsd:decimal ;
+  ap:canDelegate "true"^^xsd:boolean ;
+  ap:authorityLevel "4"^^xsd:integer .
+
+ap:finance_approval_agent a owl:NamedIndividual, ap:FinanceApprovalAuthority ;
+  ap:maxWriteValue "500000"^^xsd:decimal ;
+  ap:canDelegate "true"^^xsd:boolean ;
+  ap:authorityLevel "3"^^xsd:integer .

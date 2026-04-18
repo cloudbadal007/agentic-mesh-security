@@ -1,0 +1,72 @@
+@prefix proc: <http://enterprise.org/procurement#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+proc:ProcurementOntology a owl:Ontology ;
+  rdfs:label "Enterprise Procurement Ontology" ;
+  rdfs:comment "Procurement domain model for secure agentic delegation decisions." .
+
+proc:Vendor a owl:Class ;
+  rdfs:label "Vendor" ;
+  rdfs:comment "A third-party supplier entity that provides goods or services." .
+
+proc:Contract a owl:Class ;
+  rdfs:label "Contract" ;
+  rdfs:comment "A legal procurement contract associated with a vendor." .
+
+proc:PaymentEvent a owl:Class ;
+  rdfs:label "Payment Event" ;
+  rdfs:comment "A financial payment event processed in enterprise systems." .
+
+proc:HoldStatus a owl:Class ;
+  rdfs:label "Hold Status" ;
+  rdfs:comment "Abstract parent class for payment and contract hold statuses." .
+
+proc:ComplianceHold a owl:Class ;
+  rdfs:subClassOf proc:HoldStatus ;
+  rdfs:label "Compliance Hold" ;
+  rdfs:comment "Hold due to legal or compliance requirements." .
+
+proc:BudgetHold a owl:Class ;
+  rdfs:subClassOf proc:HoldStatus ;
+  rdfs:label "Budget Hold" ;
+  rdfs:comment "Hold due to budget control or finance review." .
+
+proc:VendorDisputeHold a owl:Class ;
+  rdfs:subClassOf proc:HoldStatus ;
+  rdfs:label "Vendor Dispute Hold" ;
+  rdfs:comment "Hold due to vendor dispute or delivery disagreement." .
+
+proc:hasHoldStatus a owl:ObjectProperty ;
+  rdfs:label "has hold status" ;
+  rdfs:comment "Associates a payment event or contract with its hold status." .
+
+proc:hasContract a owl:ObjectProperty ;
+  rdfs:label "has contract" ;
+  rdfs:comment "Links a payment event to the related contract." .
+
+proc:hasVendor a owl:ObjectProperty ;
+  rdfs:label "has vendor" ;
+  rdfs:comment "Links a contract or payment event to a vendor." .
+
+proc:amountUSD a owl:DatatypeProperty ;
+  rdfs:label "amount in USD" ;
+  rdfs:comment "Monetary amount represented in US dollars." ;
+  rdfs:range xsd:decimal .
+
+proc:holdApprovedBy a owl:DatatypeProperty ;
+  rdfs:label "hold approved by" ;
+  rdfs:comment "Human-readable approver identity recorded for a hold release." ;
+  rdfs:range xsd:string .
+
+proc:contractValue a owl:DatatypeProperty ;
+  rdfs:label "contract value" ;
+  rdfs:comment "Total value of a procurement contract in US dollars." ;
+  rdfs:range xsd:decimal .
+
+proc:paymentId a owl:DatatypeProperty ;
+  rdfs:label "payment identifier" ;
+  rdfs:comment "Unique payment event identifier in source systems." ;
+  rdfs:range xsd:string .

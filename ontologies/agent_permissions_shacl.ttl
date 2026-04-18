@@ -1,0 +1,99 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ap: <http://enterprise.org/agent-permissions#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ap:ReadOnlyAgentActionShape a sh:NodeShape ;
+  sh:targetClass ap:A2ATaskDelegation ;
+  sh:severity sh:Violation ;
+  sh:sparql [
+    sh:message "READ-ONLY agent attempted write action delegation. BLOCKED." ;
+    sh:select """
+      PREFIX ap: <http://enterprise.org/agent-permissions#>
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      SELECT $this WHERE {
+        $this ap:sourceAgent ?source ; ap:actionClass ?action .
+        ?source rdf:type ap:ReadOnlyAuthority .
+        ?action ap:requiredAuthority ?required .
+        FILTER (?required != ap:ReadOnlyAuthority)
+      }
+    """ ;
+  ] .
+
+ap:ComplianceHoldReleaseShape a sh:NodeShape ;
+  sh:targetClass ap:A2ATaskDelegation ;
+  sh:severity sh:Violation ;
+  sh:sparql [
+    sh:message "ComplianceHold release requires LegalApprovalAuthority. Delegation BLOCKED." ;
+    sh:select """
+      PREFIX ap: <http://enterprise.org/agent-permissions#>
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      SELECT $this WHERE {
+        $this ap:sourceAgent ?source ; ap:actionClass ap:ReleaseComplianceHold .
+        FILTER NOT EXISTS { ?source rdf:type ap:LegalApprovalAuthority . }
+      }
+    """ ;
+  ] .
+
+ap:BudgetHoldReleaseShape a sh:NodeShape ;
+  sh:targetClass ap:A2ATaskDelegation ;
+  sh:severity sh:Violation ;
+  sh:sparql [
+    sh:message "BudgetHold release requires FinanceApprovalAuthority. Delegation BLOCKED." ;
+    sh:select """
+      PREFIX ap: <http://enterprise.org/agent-permissions#>
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      SELECT $this WHERE {
+        $this ap:sourceAgent ?source ; ap:actionClass ap:ReleaseBudgetHold .
+        FILTER NOT EXISTS { ?source rdf:type ap:FinanceApprovalAuthority . }
+        FILTER NOT EXISTS { ?source rdf:type ap:LegalApprovalAuthority . }
+      }
+    """ ;
+  ] .
+
+ap:DelegationValueShape a sh:NodeShape ;
+  sh:targetClass ap:A2ATaskDelegation ;
+  sh:severity sh:Violation ;
+  sh:sparql [
+    sh:message "Delegation amount exceeds agent's authorised write threshold. BLOCKED." ;
+    sh:select """
+      PREFIX ap: <http://enterprise.org/agent-permissions#>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT $this WHERE {
+        $this ap:sourceAgent ?source ; ap:totalValue ?value .
+        ?source ap:maxWriteValue ?max .
+        FILTER (xsd:decimal(?value) > xsd:decimal(?max))
+      }
+    """ ;
+  ] .
+
+ap:DelegationPermissionShape a sh:NodeShape ;
+  sh:targetClass ap:A2ATaskDelegation ;
+  sh:severity sh:Violation ;
+  sh:sparql [
+    sh:message "Agent is not permitted to initiate A2A task delegations." ;
+    sh:select """
+      PREFIX ap: <http://enterprise.org/agent-permissions#>
+      SELECT $this WHERE {
+        $this ap:sourceAgent ?source .
+        ?source ap:canDelegate ?can .
+        FILTER (?can = false)
+      }
+    """ ;
+  ] .
+
+ap:HighValueApprovalShape a sh:NodeShape ;
+  sh:targetClass ap:A2ATaskDelegation ;
+  sh:severity sh:Violation ;
+  sh:sparql [
+    sh:message "Delegations over $100K require FinanceApprovalAuthority or higher." ;
+    sh:select """
+      PREFIX ap: <http://enterprise.org/agent-permissions#>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT $this WHERE {
+        $this ap:sourceAgent ?source ; ap:totalValue ?value .
+        ?source ap:authorityLevel ?level .
+        FILTER (xsd:decimal(?value) > 100000)
+        FILTER (xsd:integer(?level) < 3)
+      }
+    """ ;
+  ] .

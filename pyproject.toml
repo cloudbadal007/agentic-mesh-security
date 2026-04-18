@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-mesh-security"
+version = "0.1.0"
+description = "SHACL-gated semantic security layer for cross-platform A2A agent delegation"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Pankaj Kumar" }
+]
+dependencies = [
+  "rdflib>=6.3.0",
+  "pyshacl>=0.25.0",
+  "httpx>=0.27.0",
+  "python-dotenv>=1.0.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/cloudbadal007/agentic-mesh-security"
+Documentation = "https://medium.com/@cloudpankaj/placeholder"
