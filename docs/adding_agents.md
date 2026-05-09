@@ -42,3 +42,14 @@ Run:
 python examples/demo_custom_agent.py
 ```
 Then add a dedicated test case in `tests/test_router.py` or `tests/test_attack_scenarios.py`.
+
+## Gemini Enterprise: map Agent Identity to OWL
+
+When agents are identified by **Google Agent Identity** instead of ontology
+individual IRIs, use `GeminiEnterpriseSemanticAdapter` and supply a
+`dict[str, GeminiAgentContext]` (or call `register_agent()` at runtime). Fields
+mirror the Turtle individuals: `owl_authority_class`, `max_write_value`,
+`can_delegate`. See [`docs/gemini_enterprise_adapter.md`](gemini_enterprise_adapter.md)
+and `src/agentic_mesh_security/adapters/gemini_demo_fixtures.py` for a sample
+registry shared with `examples/demo_gemini_enterprise.py` and
+`tests/test_gemini_enterprise_adapter.py`.

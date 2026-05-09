@@ -37,9 +37,19 @@ Delegation request
 
 Security behavior is fail-closed for ontology loading failures and unknown agents.
 
+## Gemini Enterprise bridge
+
+For **Google Agent Identity** IDs mapped to OWL authority contexts, see
+`GeminiEnterpriseSemanticAdapter` in
+`src/agentic_mesh_security/adapters/gemini_enterprise.py` and the walkthrough in
+[`docs/gemini_enterprise_adapter.md`](gemini_enterprise_adapter.md). It reuses
+the same SHACL graphs as `SHACLGatedA2ARouter`; the demo registry lives in
+`gemini_demo_fixtures.py` so examples and tests stay aligned.
+
 ## Extending to New Platforms
 Use the adapter pattern under `src/agentic_mesh_security/adapters`:
 - create a new adapter class extending `BaseAgentAdapter`
 - map agent authority in `agent_permissions.ttl`
 - add action mappings in ontology
 - validate behavior with `examples/demo_custom_agent.py`
+- for Gemini-style identity mapping, see `examples/demo_gemini_enterprise.py`

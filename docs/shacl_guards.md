@@ -73,3 +73,9 @@ ap:HighValueApprovalShape a sh:NodeShape ;
 ```
 - **Prevents**: Large-value escalation by low-rank operational agents.
 - **Audit message**: `Delegations over $100K require FinanceApprovalAuthority or higher.`
+
+## See also
+
+The same shapes apply when validating **Google Agent Identity** payloads through
+[`GeminiEnterpriseSemanticAdapter`](gemini_enterprise_adapter.md); see that note
+for authentication vs semantic-authorisation split.

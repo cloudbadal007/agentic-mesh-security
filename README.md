@@ -30,7 +30,14 @@ git clone https://github.com/cloudbadal007/agentic-mesh-security
 cd agentic-mesh-security
 pip install -r requirements.txt
 python examples/demo_attack_and_defence.py
+# Optional: Gemini Enterprise semantic authority demo (no API keys)
+python examples/demo_gemini_enterprise.py
+# Tests
+pytest tests/ -v
 ```
+
+More detail: [docs/gemini_enterprise_adapter.md](docs/gemini_enterprise_adapter.md),
+[docs/architecture.md](docs/architecture.md).
 
 ## Expected Output
 ```text
@@ -53,7 +60,41 @@ python examples/demo_attack_and_defence.py
 | DelegationPermission | Agents with canDelegate=false | Agent is not permitted to initiate A2A task delegations. |
 | HighValueApproval | >$100K without rank >= 3 | Delegations over $100K require FinanceApprovalAuthority or higher. |
 
+## Platform Integrations
+
+The SHACL-Gated A2A Router includes platform-specific adapters
+that bridge each platform's authentication model to the OWL
+semantic authority layer.
+
+| Platform | Adapter | Authentication Layer | Semantic Layer |
+|---|---|---|---|
+| Generic A2A | Built-in router | Agent Cards | OWL/SHACL |
+| Gemini Enterprise | `GeminiEnterpriseSemanticAdapter` | Agent Identity (cryptographic) | OWL authority classes |
+
+### Gemini Enterprise Integration
+
+Google's Gemini Enterprise Agent Platform provides:
+- **Agent Identity** — cryptographic ID for every agent
+- **Agent Gateway** — routing control between agents
+- **Model Armor** — prompt injection defence
+
+The `GeminiEnterpriseSemanticAdapter` adds the layer Google
+assumes you already have: formal OWL/SHACL semantic authority
+that defines what each authenticated agent is *permitted to do*.
+
+```bash
+# Demo: Gemini Enterprise + semantic authority (zero credentials)
+python examples/demo_gemini_enterprise.py
+# Adapter tests (includes demo-parity scenarios)
+pytest tests/test_gemini_enterprise_adapter.py -v
+```
+
+Design notes: [docs/gemini_enterprise_adapter.md](docs/gemini_enterprise_adapter.md).
+
 ## Related Articles
+- Google Built Agent Identity, Agent Gateway, and Model Armor.
+  Here's the Semantic Layer All Three Assume You Already Have
+  [MEDIUM ARTICLE LINK — add when published]
 - [Medium article placeholder](https://medium.com/@cloudpankaj/placeholder)
 - [Agentic Mesh article](https://example.com/agentic-mesh)
 - [OWL Portability Layer article](https://example.com/owl-portability-layer)
